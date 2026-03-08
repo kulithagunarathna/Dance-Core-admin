@@ -80,22 +80,18 @@ const LessonsPage = forwardRef((props, ref) => {
       >
         <section className="w-full max-w-7xl">
           <div className="mt-8 text-center">
-            <h2 className="text-4xl sm:text-6xl font-extrabold text-white mb-4" style={{ fontFamily: 'sans-serif' }}>
-              LESSONS
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-extrabold" style={{ fontFamily: "'MetroPhotograph - Demo Version Regular'", letterSpacing: '0.1em', color: '#ffffffff' }}>
+              Lessons
             </h2>
-            <div className='border-t border-gray-700 w-24 mx-auto mb-6' />
-            <p className="text-gray-300 max-w-2xl mx-auto mb-12">
-              Access your dance education materials. Public lessons are available to everyone, 
-              while private lessons require a student login.
+            <div className='border-t border-gray-700 pt-4' />
+            <p className="text-lg sm:text-md text-gray-300 mb-4">
+              Explore our wide range of dance lessons designed for all skill levels. Whether you're a beginner or an experienced dancer, we have classes that suit your needs.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
               {lessons.map((lesson) => (
                 <div key={lesson.id} className="bg-white rounded-2xl p-8 shadow-2xl flex flex-col items-center text-black transform hover:scale-105 transition-all">
-                  <div className="bg-indigo-100 p-4 rounded-full mb-4">
-                    {lesson.is_private ? <Lock className="text-indigo-600" /> : <Download className="text-green-600" />}
-                  </div>
-                  
+                                    
                   <h3 className="text-xl font-bold mb-2 text-center">{lesson.title}</h3>
                   <p className="text-sm text-gray-500 mb-6 text-center">PDF Learning Material</p>
 
@@ -105,7 +101,7 @@ const LessonsPage = forwardRef((props, ref) => {
                       disabled={loadingId === lesson.id}
                       className="w-full py-3 bg-gray-900 text-white rounded-xl font-bold hover:bg-gray-800 transition"
                     >
-                      {loadingId === lesson.id ? 'Downloading...' : 'Download PDF'}
+                      {loadingId === lesson.id ? 'Downloading...' : 'Download'}
                     </button>
                   ) : (
                     <button
